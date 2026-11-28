@@ -70,6 +70,7 @@ section.panel{margin-top:18px;border:1.5px solid var(--ink);background:var(--pap
 .wsdot{display:inline-block;width:9px;height:9px;border:1px solid rgba(0,0,0,.3);margin-right:5px;vertical-align:-1px}
 td.cat .ws{font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:0;margin-bottom:3px}
 td.cat .sc{font-weight:500;color:var(--ink-faint);font-size:10px}
+.print-only{display:none}td.cat .short{display:none}.ov-note{font-family:var(--mono);font-size:9px;color:var(--ink-faint);margin-top:2px}
 .legend-note{font-family:var(--mono);font-size:10px;color:var(--ink-faint);margin-top:9px;line-height:1.5}
 
 .chartscroll{overflow-x:auto}svg.strip{display:block;width:100%;height:auto;background:#fff}svg.strip text{font-family:var(--sans);font-variant-ligatures:none}svg.strip text.num{font-family:var(--mono)}
@@ -96,7 +97,9 @@ tbody tr:nth-child(even) td{background:#fcfbf7}tbody tr.flash td{background:#fff
 td.rownum{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);text-align:center}td.dot{padding:0}td.ch,td.len{font-family:var(--mono);white-space:nowrap}td.len{text-align:right;color:var(--ink-soft)}td.cat{font-family:var(--mono);font-size:10.5px;font-weight:600}
 @media(max-width:600px){.chip{min-height:0;padding:9px 10px}.selectionbar .actions{margin-left:0}.wrap{padding:14px 10px 60px}.mast .blk{flex:1 1 50%;border-top:1px solid var(--rule)}.mast .blk.grow{flex:1 1 100%;border-top:0}.chips{grid-template-columns:1fr}h1{font-size:20px}.toolbar{flex-wrap:wrap}.live{flex:1 1 100%}}
 
-@page{size:A4 landscape;margin:7mm}
+@page{size:A4 landscape;margin:8mm 8mm 10mm 8mm;
+  @bottom-left{content:"NH-163G Pkg III · Land Acquisition Strip Chart";font-family:"IBM Plex Mono",monospace;font-size:6.5pt;color:#8d95a6}
+  @bottom-right{content:"Page " counter(page) " of " counter(pages);font-family:"IBM Plex Mono",monospace;font-size:6.5pt;color:#8d95a6}}
 @media print{
   html,body{background:#fff!important;background-image:none!important;color:#000;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
   .noprint{display:none!important}.wrap{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
@@ -104,13 +107,20 @@ td.rownum{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);text-a
   header.sheet{margin-top:0!important;break-inside:avoid}.mast .blk{padding:2.2mm 3mm}.eyebrow{font-size:6.5pt}h1{font-size:15pt}.sub{font-size:7.5pt}.kv{font-size:6pt}.kvv{font-size:9pt}
   .panel-h{padding:1.6mm 2.5mm;background:#f1f1ee!important}.panel-h h2{font-size:7pt}.panel-h .note{font-size:6pt}.panel-b{padding:2.2mm}
   #summaryPanel{break-inside:avoid}.selectionbar{padding:1.5mm 2mm;margin-bottom:2mm}.selectionbar .metric{font-size:6pt}.selectionbar .metric strong{font-size:8pt}.selectionbar .actions{display:none}.statbar{height:5mm;margin-bottom:2mm}.chips{grid-template-columns:repeat(5,1fr);gap:1.2mm}.chip{display:grid;grid-template-columns:3mm 1fr;grid-template-rows:auto auto;padding:1.3mm 1.5mm;column-gap:1.4mm;row-gap:.6mm;min-height:0;cursor:default}.chip input[type=checkbox]{display:none}.chip .sw{grid-column:1;grid-row:1;width:3mm;height:3mm}.chip .lbl{grid-column:2;grid-row:1;font-size:6.3pt;line-height:1.15}.chip .num{grid-column:2;grid-row:2;font-size:6.2pt}.chip .num small{font-size:5.2pt;margin-left:1.2mm}
-  #chartPanel{break-before:page;break-inside:auto}.chartscroll{overflow:visible!important}svg.strip{width:100%!important;height:auto!important;max-width:100%!important}
-  #continuityPanel{break-inside:avoid}.warn{font-size:6.5pt;padding:1mm 1.5mm;margin-bottom:1mm}
+  .print-only{display:block!important}.mast .blk.print-only{display:block!important}
+  #overviewPrint{margin-top:3mm;break-inside:avoid}.ov-note{font-size:5.6pt}.legend-note{font-size:6pt;margin-top:2mm}
+  #chartPanel{break-before:auto;break-inside:auto;border:0!important;margin-top:4mm!important}#chartPanel .panel-h{border:0.6pt solid #27364c;break-after:avoid}
+  #summaryPanel .selectionbar,#sumNote{display:none!important}
+  #chartPanel .chartscroll{display:none!important}
+  #stripPrint{padding:1.5mm 0 0}
+  svg.strip-row{display:block;width:100%;height:auto;break-inside:avoid;page-break-inside:avoid;margin:0 0 .6mm}
+  #continuityPanel{display:none!important}.warn{font-size:6.5pt;padding:1mm 1.5mm;margin-bottom:1mm}
   #registerPanel{break-before:page;border:0!important}.tblwrap{overflow:visible!important}
   table{min-width:0!important;width:100%!important;table-layout:fixed!important;font-size:6.8pt;line-height:1.18}
   thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}th,td{padding:1.05mm 1.15mm;border:0.35pt solid #aaa!important;overflow:visible!important;overflow-wrap:anywhere!important}
   thead th{position:static!important;font-size:5.6pt;letter-spacing:.02em;background:#eceae4!important}
-  col.c-num{width:3%}col.c-dot{width:0.8%}col.c-ch{width:6.5%}col.c-len{width:5%}col.c-vil{width:11%}col.c-sy{width:10%}col.c-comp{width:14%}col.c-title{width:9%}col.c-rem{width:23%}col.c-poss{width:8%}col.c-cat{width:13.7%}
+  col.c-num{width:2.6%}col.c-dot{width:1%}col.c-ch{width:6%}col.c-len{width:4.4%}col.c-vil{width:9%}col.c-sy{width:9%}col.c-comp{width:12%}col.c-title{width:7%}col.c-rem{width:26%}col.c-poss{width:6.5%}col.c-cat{width:10.5%}
+  td.cat .full,td.cat .sc{display:none!important}td.cat .short{display:inline!important}td.cat .ws{font-size:6pt;letter-spacing:.02em;margin:0;font-family:"IBM Plex Mono",monospace}.wsdot{width:2.2mm;height:2.2mm;margin-right:1mm}
   td.rownum,td.ch,td.len,td.cat{font-size:6.1pt}
 }
 </style>
@@ -127,6 +137,7 @@ td.rownum{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);text-a
     <div class="blk"><div class="kv">Length Mapped</div><div class="kvv" id="mLen">—</div></div>
     <div class="blk"><div class="kv">Reaches</div><div class="kvv" id="mSeg">—</div></div>
     <div class="blk"><div class="kv">Encumbered</div><div class="kvv" id="mEnc">—</div></div>
+    <div class="blk print-only"><div class="kv">Printed</div><div class="kvv" id="mPrinted">—</div></div>
   </div>
 </header>
 <div class="toolbar noprint">
@@ -146,13 +157,14 @@ td.rownum{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);text-a
     </div>
     <div class="statbar" id="statbar"></div>
     <div class="chips" id="chips"></div>
+    <div class="print-only" id="overviewPrint"></div>
     <div class="legend-note">Green = work going on · Yellow = work going on, payments pending · Red = no work (solid: locals / dispute; hatched: awaiting approval, award or payment) · Grey = MJB / ROB span</div>
   </div>
 </section>
 
 <section class="panel" id="chartPanel">
   <div class="panel-h"><h2>Strip Chart</h2><span class="note">U/S — PCL — R/S · ticks at 100 m · click a reach to locate it in the register</span></div>
-  <div class="panel-b" style="padding:0"><div class="chartscroll"><svg id="strip" class="strip" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMin meet"></svg></div></div>
+  <div class="panel-b" style="padding:0"><div class="print-only" id="stripPrint"></div><div class="chartscroll"><svg id="strip" class="strip" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMin meet"></svg></div></div>
 </section>
 
 <section class="panel" id="continuityPanel">
@@ -342,19 +354,22 @@ function pick(cands,px,fs,o){for(const c of cands)if(c&&tw(c,fs,o)<=px)return c;
 function wrapTo(str,px,fs,n,o){if(px<=10)return[];const words=String(str||"").split(/\s+/).filter(Boolean),lines=[];let cur="",i=0;for(;i<words.length;i++){const w=words[i];if(!cur){cur=w;continue}if(tw(cur+" "+w,fs,o)<=px)cur+=" "+w;else{lines.push(cur);cur=w;if(lines.length===n){cur="";break}}}if(lines.length<n&&cur){lines.push(cur);i=words.length}if(lines.length===n&&i<words.length)lines[n-1]=fit(lines[n-1]+" "+words.slice(i).join(" "),px,fs,o);return lines.filter(Boolean).slice(0,n)}
 function chartWidth(){const box=$(".chartscroll"),w=box?box.clientWidth:1200;return Math.max(CH.MINW,Math.min(2600,Math.floor(w)-2))}
 
-function drawChart(bandOverride){
-  const svg=$("#strip"); if(!DATA.length){svg.innerHTML="";return}
-  const W=chartWidth(),band=bandOverride||SCREEN_BAND,mn=Math.min(...DATA.map(r=>r.f)),mx=Math.max(...DATA.map(r=>r.t));
-  const start=Math.floor(mn/band)*band,end=Math.ceil(mx/band)*band,rows=Math.max(1,Math.round((end-start)/band)),plotW=W-CH.L-CH.R,mPx=plotW/band,H=CH.PAD_T+rows*CH.ROW+10;
-  let g=`<defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#f0eee7"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b9b3a4" stroke-width="2"/></pattern><pattern id="hatchRed" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="${STATES.awaiting.bg}"/><line x1="0" y1="0" x2="0" y2="9" stroke="#e8a196" stroke-width="3"/></pattern></defs>`;
+function drawChart(bandOverride,mode){
+  const P=mode==="print",pre=P?"p":"",svg=$("#strip"),host=$("#stripPrint");
+  if(!DATA.length){if(P)host.innerHTML="";else svg.innerHTML="";return}
+  const W=P?1580:chartWidth(),band=bandOverride||SCREEN_BAND,mn=Math.min(...DATA.map(r=>r.f)),mx=Math.max(...DATA.map(r=>r.t));
+  const start=P?Math.floor(mn/1000)*1000:Math.floor(mn/band)*band,end=P?start+Math.ceil((mx-start)/band)*band:Math.ceil(mx/band)*band,rows=Math.max(1,Math.round((end-start)/band)),plotW=W-CH.L-CH.R,mPx=plotW/band,H=CH.PAD_T+rows*CH.ROW+10;
+  let g=`<defs><pattern id="${pre}hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#f0eee7"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b9b3a4" stroke-width="2"/></pattern><pattern id="${pre}hatchRed" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="${STATES.awaiting.bg}"/><line x1="0" y1="0" x2="0" y2="9" stroke="#e8a196" stroke-width="3"/></pattern></defs>`;
+  const defs=g,rowMarks=[];
   for(let i=0;i<rows;i++){
+    const gStart=g.length;
     const rs=start+i*band,re=rs+band,y0=CH.PAD_T+i*CH.ROW,us=y0+16,pcl=y0+60,rsY=y0+104,ax=y0+120,X=m=>CH.L+(m-rs)*mPx;
     g+=`<g><text class="num" x="4" y="${y0+10}" font-size="10" fill="#8d95a6" letter-spacing="1.2">${band>=1000?"KM "+Math.floor(rs/1000)+(band>=2000?"–"+Math.floor((re-1)/1000):""):"KM "+fmt(rs)}</text>`;
     g+=`<line x1="${CH.L}" y1="${us}" x2="${W-CH.R}" y2="${us}" stroke="#13233d" stroke-width="1.2"/><line x1="${CH.L}" y1="${rsY}" x2="${W-CH.R}" y2="${rsY}" stroke="#13233d" stroke-width="1.2"/>`;
     g+=`<text x="${CH.L-7}" y="${us+3.5}" text-anchor="end" font-size="9.5" fill="#13233d">U/S</text><text x="${CH.L-7}" y="${rsY+3.5}" text-anchor="end" font-size="9.5" fill="#13233d">R/S</text><text x="${CH.L-7}" y="${pcl+3.5}" text-anchor="end" font-size="9.5" fill="#b0341c" font-weight="600">PCL</text>`;
     DATA.forEach(r=>{
-      const a=Math.max(r.f,rs),b=Math.min(r.t,re);if(!(b>a))return;const c=CATS[r.cat]||FALLBACK_CAT,st=STATES[r.ws]||STATES.awaiting,x1=X(a),x2=X(b),w=Math.max(1.5,x2-x1),cid="c"+String(r.id).replace(/[^a-zA-Z0-9]/g,"")+"_"+i,pad=5,aw=w-pad*2,tx=x1+pad;
-      g+=`<g class="seg${selectionActive()&&!rowIncludedInTotal(r)?" dim":""}${MANUAL_SELECTED.has(String(r.id))?" manual":""}" data-id="${esc(r.id)}"><title>${esc(fmt(r.f))} – ${esc(fmt(r.t))} (${km(r.t-r.f)} km)\n${esc(st.label)}\n${esc(c.label)}${r.v!=="—"?"\n"+esc(r.v):""}${r.sy!=="—"?" · Sy.No "+esc(r.sy):""}${r.rem?"\n"+esc(r.rem):""}</title><clipPath id="${cid}"><rect x="${x1}" y="${us}" width="${w}" height="${rsY-us}"/></clipPath><rect class="segbox" x="${x1}" y="${us}" width="${w}" height="${rsY-us}" fill="${r.cat==="__unknown"?"url(#hatch)":st.hatch?"url(#hatchRed)":st.bg}" stroke="#13233d" stroke-width="${r.f>=rs?1:0}" stroke-opacity=".55"/><line x1="${x1}" y1="${us}" x2="${x1}" y2="${rsY}" stroke="#13233d" stroke-width="1.1"/><line x1="${x2}" y1="${us}" x2="${x2}" y2="${rsY}" stroke="#13233d" stroke-width="1.1"/><g clip-path="url(#${cid})">`;
+      const a=Math.max(r.f,rs),b=Math.min(r.t,re);if(!(b>a))return;const c=CATS[r.cat]||FALLBACK_CAT,st=STATES[r.ws]||STATES.awaiting,x1=X(a),x2=X(b),w=Math.max(1.5,x2-x1),cid=pre+"c"+String(r.id).replace(/[^a-zA-Z0-9]/g,"")+"_"+i,pad=5,aw=w-pad*2,tx=x1+pad;
+      g+=`<g class="seg${selectionActive()&&!rowIncludedInTotal(r)?" dim":""}${MANUAL_SELECTED.has(String(r.id))?" manual":""}" data-id="${esc(r.id)}"><title>${esc(fmt(r.f))} – ${esc(fmt(r.t))} (${km(r.t-r.f)} km)\n${esc(st.label)}\n${esc(c.label)}${r.v!=="—"?"\n"+esc(r.v):""}${r.sy!=="—"?" · Sy.No "+esc(r.sy):""}${r.rem?"\n"+esc(r.rem):""}</title><clipPath id="${cid}"><rect x="${x1}" y="${us}" width="${w}" height="${rsY-us}"/></clipPath><rect class="segbox" x="${x1}" y="${us}" width="${w}" height="${rsY-us}" fill="${r.cat==="__unknown"?`url(#${pre}hatch)`:st.hatch?`url(#${pre}hatchRed)`:st.bg}" stroke="#13233d" stroke-width="${r.f>=rs?1:0}" stroke-opacity=".55"/><line x1="${x1}" y1="${us}" x2="${x1}" y2="${rsY}" stroke="#13233d" stroke-width="1.1"/><line x1="${x2}" y1="${us}" x2="${x2}" y2="${rsY}" stroke="#13233d" stroke-width="1.1"/><g clip-path="url(#${cid})">`;
       if(aw>20){const o={bold:true,ls:.4},full=st.label.toUpperCase(),shrt=st.s.toUpperCase();let lbl="",lfs=10.5;for(const fs of [10.5,9.4,8.4]){if(tw(full,fs,o)<=aw){lbl=full;lfs=fs;break}if(tw(shrt,fs,o)<=aw){lbl=shrt;lfs=fs;break}}if(!lbl){lbl=fit(shrt,aw,8.4,o);lfs=8.4}if(lbl)g+=`<text x="${tx}" y="${us+15}" font-size="${lfs}" font-weight="600" letter-spacing=".4" fill="${st.hex}">${esc(lbl)}</text>`}
       {const o={mono:true},ch=pick([fmt(r.f)+" – "+fmt(r.t)+" · "+km(r.t-r.f)+" km",fmt(r.f)+" – "+fmt(r.t),km(r.t-r.f)+" km"],aw,9,o);if(ch&&tw(ch,9,o)<=aw)g+=`<text class="num" x="${tx}" y="${us+30}" font-size="9" fill="#6d7688">${esc(ch)}</text>`}
       let yy=pcl+15;if(r.v!=="—"){const o={bold:true},vv=pick([r.v+(r.sy!=="—"?" · Sy.No "+r.sy:""),r.v],aw,9.5,o);if(vv&&tw(vv,9.5,o)<=aw){g+=`<text x="${tx}" y="${yy}" font-size="9.5" font-weight="600" fill="#13233d">${esc(vv)}</text>`;yy+=13}}
@@ -363,17 +378,32 @@ function drawChart(bandOverride){
     let cursor=rs;sortData().forEach(r=>{if(r.t<=rs||r.f>=re)return;if(r.f>cursor){const a=X(cursor),b=X(Math.min(r.f,re));if(b-a>1)g+=`<rect x="${a}" y="${us}" width="${b-a}" height="${rsY-us}" fill="#faf8f2" stroke="#ded8c9"/>${b-a>66?`<text x="${(a+b)/2}" y="${pcl-5}" font-size="9" fill="#b3ab99" text-anchor="middle">not mapped</text>`:""}`}cursor=Math.max(cursor,r.t)});if(cursor<re){const a=X(cursor),b=X(re);if(b-a>1)g+=`<rect x="${a}" y="${us}" width="${b-a}" height="${rsY-us}" fill="#faf8f2" stroke="#ded8c9"/>${b-a>66?`<text x="${(a+b)/2}" y="${pcl-5}" font-size="9" fill="#b3ab99" text-anchor="middle">not mapped</text>`:""}`}
     g+=`<line x1="${CH.L}" y1="${pcl}" x2="${W-CH.R}" y2="${pcl}" stroke="#b0341c" stroke-width="1.4"/>`;const step=band>=2000?200:100;for(let m=rs;m<=re;m+=step){const x=X(m),major=m%1000===0;g+=`<path d="M${x-3.2} ${pcl-3.2} L${x+3.2} ${pcl+3.2} M${x-3.2} ${pcl+3.2} L${x+3.2} ${pcl-3.2}" stroke="#b0341c" stroke-width="${major?1.5:1}"/>`}
     g+=`<line x1="${CH.L}" y1="${ax}" x2="${W-CH.R}" y2="${ax}" stroke="#c9c3b2" stroke-width="1"/>`;const lblW=46,every=Math.max(1,Math.ceil(lblW/(step*mPx)));let k=0;for(let m=rs;m<=re;m+=step,k++){const x=X(m),major=m%1000===0;g+=`<line x1="${x}" y1="${ax}" x2="${x}" y2="${ax+(major?6:3.5)}" stroke="${major?"#13233d":"#c9c3b2"}" stroke-width="1"/>`;if((k%every===0||major)&&x<=W-CH.R-4&&x>=CH.L-4)g+=`<text class="num" x="${x}" y="${ax+17}" font-size="${major?9.2:8.4}" fill="${major?"#13233d":"#8d95a6"}" text-anchor="middle" font-weight="${major?600:400}">${fmt(m)}</text>`}g+=`</g>`;
+    rowMarks.push(g.slice(gStart));
   }
+  if(P){host.innerHTML=rowMarks.map((m,i)=>`<svg class="strip-row" xmlns="http://www.w3.org/2000/svg" viewBox="0 ${CH.PAD_T+i*CH.ROW} ${W} 141" preserveAspectRatio="xMinYMin meet">${defs.replace(/id="p(hatch|hatchRed)"/g,(x,n)=>`id="p${n}"`)}${m}</svg>`).join("");return}
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("width",W);svg.setAttribute("height",H);svg.innerHTML=g;svg.querySelectorAll(".seg").forEach(el=>el.addEventListener("click",e=>openReachPopover(e,el.dataset.id)));
 }
 
+function drawOverview(){
+  const host=$("#overviewPrint"); if(!host||!DATA.length)return;
+  const W=1500,L=40,R=20,y=34,h=30,pw=W-L-R,X=m=>L+(m-PROJECT_START)/PROJECT_LENGTH*pw;
+  let g=`<defs><pattern id="ohatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f2b3a9"/><line x1="0" y1="0" x2="0" y2="8" stroke="${STATES.awaiting.hex}" stroke-width="3"/></pattern></defs>`;
+  g+=`<text x="${L}" y="14" font-size="12" font-weight="700" fill="#13233d" letter-spacing="1.5">FULL LENGTH OVERVIEW · CH. ${fmt(PROJECT_START)} – ${fmt(PROJECT_END)}</text>`;
+  DATA.forEach(r=>{const st=STATES[r.ws]||STATES.awaiting,x1=X(r.f),x2=X(r.t);g+=`<rect x="${x1}" y="${y}" width="${Math.max(.8,x2-x1)}" height="${h}" fill="${st.hatch?"url(#ohatch)":st.hex}"/>`});
+  g+=`<rect x="${L}" y="${y}" width="${pw}" height="${h}" fill="none" stroke="#13233d" stroke-width="1"/>`;
+  for(let k=Math.ceil(PROJECT_START/1000)*1000;k<=PROJECT_END;k+=1000){const x=X(k);g+=`<line x1="${x}" y1="${y+h}" x2="${x}" y2="${y+h+6}" stroke="#13233d"/><text class="num" x="${x}" y="${y+h+19}" font-size="11" text-anchor="middle" fill="#13233d">${k/1000}</text>`}
+  // label each red block (merged contiguous reaches with same state) above the bar
+  const blocks=[];DATA.forEach(r=>{const b=blocks[blocks.length-1];if(b&&b.ws===r.ws&&Math.abs(b.t-r.f)<1)b.t=r.t;else blocks.push({ws:r.ws,f:r.f,t:r.t})});
+  let lastX=-99;blocks.filter(b=>b.ws==="stopped"||b.ws==="awaiting").forEach(b=>{const x=(X(b.f)+X(b.t))/2;if(x-lastX<58)return;lastX=x;g+=`<line x1="${x}" y1="${y-2}" x2="${x}" y2="${y-8}" stroke="#b3261e"/><text class="num" x="${x}" y="${y-11}" font-size="9.5" text-anchor="middle" fill="#b3261e">${(b.t-b.f>=1000?((b.t-b.f)/1000).toFixed(2)+" km":Math.round(b.t-b.f)+" m")}</text>`});
+  host.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${y+h+26}" style="display:block;width:100%;height:auto">${g}</svg><div class="ov-note">Red figures above the bar = length of each continuous no-work block · km marks below.</div>`;
+}
 function checks(){
   if(!DATA.length)return;sortData();const out=[];DATA.forEach((r,i)=>{const n=DATA[i+1];if(!n)return;if(n.f>r.t)out.push(`Gap of ${n.f-r.t} m between ${fmt(r.t)} and ${fmt(n.f)} — no land status recorded.`);if(n.f<r.t)out.push(`Overlap of ${r.t-n.f} m at ${fmt(n.f)} – ${fmt(r.t)} (rows ${i+1} & ${i+2}).`)});
   $("#warns").innerHTML=out.length?out.map(w=>`<div class="warn">${esc(w)}</div>`).join(""):`<div class="warn ok">Chainage continuous from ${fmt(DATA[0].f)} to ${fmt(DATA[DATA.length-1].t)} — no gaps or overlaps.</div>`;
 }
 
 function drawTable(){
-  $("#tbl tbody").innerHTML=DATA.map((r,i)=>{const c=CATS[r.cat]||FALLBACK_CAT,st=STATES[r.ws]||STATES.awaiting;return `<tr data-id="${esc(r.id)}" class="${MANUAL_SELECTED.has(String(r.id))?"manual-row":""}" style="${selectionActive()&&!rowIncludedInTotal(r)?"opacity:.35":""}"><td class="rownum">${i+1}</td><td class="dot" style="background:${solidBg(r.ws)}"></td><td class="ch">${fmt(r.f)}</td><td class="ch">${fmt(r.t)}</td><td class="len">${km(r.t-r.f)}</td><td>${esc(r.v)}</td><td>${esc(r.sy)}</td><td>${esc(r.comp)}</td><td>${esc(r.title)}</td><td>${esc(val(r.rem))}</td><td>${esc(r.poss)}</td><td class="cat"><div class="ws" style="color:${st.hex}"><span class="wsdot" style="background:${swatchBg(r.ws)};border-color:${st.hex}"></span>${esc(st.label)}</div><div class="sc">${esc(c.label)}</div></td></tr>`}).join("");
+  $("#tbl tbody").innerHTML=DATA.map((r,i)=>{const c=CATS[r.cat]||FALLBACK_CAT,st=STATES[r.ws]||STATES.awaiting;return `<tr data-id="${esc(r.id)}" class="${MANUAL_SELECTED.has(String(r.id))?"manual-row":""}" style="${selectionActive()&&!rowIncludedInTotal(r)?"opacity:.35":""}"><td class="rownum">${i+1}</td><td class="dot" style="background:${solidBg(r.ws)}"></td><td class="ch">${fmt(r.f)}</td><td class="ch">${fmt(r.t)}</td><td class="len">${km(r.t-r.f)}</td><td>${esc(r.v)}</td><td>${esc(r.sy)}</td><td>${esc(r.comp)}</td><td>${esc(r.title)}</td><td>${esc(val(r.rem))}</td><td>${esc(r.poss)}</td><td class="cat"><div class="ws" style="color:${st.hex}"><span class="wsdot" style="background:${swatchBg(r.ws)};border-color:${st.hex}"></span><span class="full">${esc(st.label)}</span><span class="short">${esc(st.s)}</span></div><div class="sc">${esc(c.label)}</div></td></tr>`}).join("");
 }
 function openReachPopover(e,id){
   const r=DATA.find(x=>String(x.id)===String(id)); if(!r)return;
@@ -434,9 +464,10 @@ $("#bCsv").addEventListener("click",()=>{
 });
 
 let printPrepared=false;
-window.addEventListener("beforeprint",()=>{if(DATA.length){printPrepared=true;drawChart(PRINT_BAND)}});
-window.addEventListener("afterprint",()=>{if(printPrepared){printPrepared=false;drawChart(SCREEN_BAND)}});
-$("#bPrint").addEventListener("click",()=>{drawChart(PRINT_BAND);setTimeout(()=>window.print(),80)});
+function preparePrint(){if(!DATA.length)return;printPrepared=true;drawChart(PRINT_BAND,"print");drawOverview();const d=new Date();$("#mPrinted").textContent=String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear()}
+window.addEventListener("beforeprint",preparePrint);
+window.addEventListener("afterprint",()=>{printPrepared=false});
+$("#bPrint").addEventListener("click",()=>{preparePrint();setTimeout(()=>window.print(),80)});
 let rzT;window.addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(!printPrepared)drawChart(SCREEN_BAND)},140)});
 
 loadFromSupabase();
