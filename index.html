@@ -48,7 +48,7 @@ section.panel{margin-top:18px;border:1.5px solid var(--ink);background:var(--pap
 .panel-h h2{margin:0;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
 .panel-h .note{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint)}.panel-b{padding:14px}
 .statbar{display:flex;height:26px;border:1px solid var(--ink);margin-bottom:12px;overflow:hidden}
-.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
 .chip{display:grid;grid-template-columns:16px 14px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;row-gap:6px;align-items:start;border:1px solid var(--rule);background:#fff;padding:10px 11px;min-height:82px;cursor:pointer;transition:box-shadow .12s ease,opacity .12s ease,border-color .12s ease}
 .chip:hover{border-color:var(--ink-soft)}
 .chip.selected{box-shadow:inset 0 0 0 1.5px var(--ink);background:#fffdf6}
@@ -57,7 +57,7 @@ section.panel{margin-top:18px;border:1.5px solid var(--ink);background:var(--pap
 .chip .lbl{grid-column:3;grid-row:1;font-size:12px;line-height:1.3;font-weight:500;overflow-wrap:normal;word-break:normal}
 .chip .num{grid-column:3;grid-row:2;text-align:left;font-family:var(--mono);font-size:12.5px;font-weight:600;white-space:normal}
 .chip .num small{display:inline;font-weight:400;font-size:9.5px;color:var(--ink-faint);margin-left:7px}
-@media(max-width:1400px) and (min-width:1101px){.chips{grid-template-columns:repeat(5,minmax(0,1fr))}.chip .lbl{font-size:11.5px}}
+@media(max-width:1400px) and (min-width:1101px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}.chip .lbl{font-size:11.5px}}
 @media(max-width:1100px) and (min-width:901px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px) and (min-width:601px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .selectionbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--rule);background:#fff;padding:9px 10px;margin-bottom:10px}
@@ -106,7 +106,7 @@ td.rownum{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);text-a
   header.sheet,section.panel{box-shadow:none!important;border:0.6pt solid #27364c!important;margin-top:4mm!important;background:#fff!important}
   header.sheet{margin-top:0!important;break-inside:avoid}.mast .blk{padding:2.2mm 3mm}.eyebrow{font-size:6.5pt}h1{font-size:15pt}.sub{font-size:7.5pt}.kv{font-size:6pt}.kvv{font-size:9pt}
   .panel-h{padding:1.6mm 2.5mm;background:#f1f1ee!important}.panel-h h2{font-size:7pt}.panel-h .note{font-size:6pt}.panel-b{padding:2.2mm}
-  #summaryPanel{break-inside:avoid}.selectionbar{padding:1.5mm 2mm;margin-bottom:2mm}.selectionbar .metric{font-size:6pt}.selectionbar .metric strong{font-size:8pt}.selectionbar .actions{display:none}.statbar{height:5mm;margin-bottom:2mm}.chips{grid-template-columns:repeat(5,1fr);gap:1.2mm}.chip{display:grid;grid-template-columns:3mm 1fr;grid-template-rows:auto auto;padding:1.3mm 1.5mm;column-gap:1.4mm;row-gap:.6mm;min-height:0;cursor:default}.chip input[type=checkbox]{display:none}.chip .sw{grid-column:1;grid-row:1;width:3mm;height:3mm}.chip .lbl{grid-column:2;grid-row:1;font-size:6.3pt;line-height:1.15}.chip .num{grid-column:2;grid-row:2;font-size:6.2pt}.chip .num small{font-size:5.2pt;margin-left:1.2mm}
+  #summaryPanel{break-inside:avoid}.selectionbar{padding:1.5mm 2mm;margin-bottom:2mm}.selectionbar .metric{font-size:6pt}.selectionbar .metric strong{font-size:8pt}.selectionbar .actions{display:none}.statbar{height:5mm;margin-bottom:2mm}.chips{grid-template-columns:repeat(6,1fr);gap:1.2mm}.chip{display:grid;grid-template-columns:3mm 1fr;grid-template-rows:auto auto;padding:1.3mm 1.5mm;column-gap:1.4mm;row-gap:.6mm;min-height:0;cursor:default}.chip input[type=checkbox]{display:none}.chip .sw{grid-column:1;grid-row:1;width:3mm;height:3mm}.chip .lbl{grid-column:2;grid-row:1;font-size:6.3pt;line-height:1.15}.chip .num{grid-column:2;grid-row:2;font-size:6.2pt}.chip .num small{font-size:5.2pt;margin-left:1.2mm}
   .print-only{display:block!important}.mast .blk.print-only{display:block!important}
   #overviewPrint{margin-top:3mm;break-inside:avoid}.ov-note{font-size:5.6pt}.legend-note{font-size:6pt;margin-top:2mm}
   #chartPanel{break-before:auto;break-inside:auto;border:0!important;margin-top:4mm!important}#chartPanel .panel-h{border:0.6pt solid #27364c;break-after:avoid}
@@ -158,7 +158,7 @@ td.rownum{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);text-a
     <div class="statbar" id="statbar"></div>
     <div class="chips" id="chips"></div>
     <div class="print-only" id="overviewPrint"></div>
-    <div class="legend-note">Green = work going on · Yellow = work going on, payments pending · Red = no work (solid: locals / dispute; hatched: awaiting approval, award or payment) · Grey = MJB / ROB span</div>
+    <div class="legend-note">Green = no hindrance · Yellow = payments pending · Solid red = stopped by locals · Hatched blue = NOC / approval pending · Hatched red = award / payments pending · Grey = MJB / ROB span</div>
   </div>
 </section>
 
@@ -180,7 +180,7 @@ td.rownum{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);text-a
         <colgroup>
           <col class="c-num"><col class="c-dot"><col class="c-ch"><col class="c-ch"><col class="c-len"><col class="c-vil"><col class="c-sy"><col class="c-comp"><col class="c-title"><col class="c-rem"><col class="c-poss"><col class="c-cat">
         </colgroup>
-        <thead><tr><th></th><th></th><th>From</th><th>To</th><th>Length</th><th>Village</th><th>Survey Nos.</th><th>Compensation / Payment</th><th>Title Status</th><th>Encumbrance / Remarks</th><th>Possession</th><th>Work Status</th></tr></thead>
+        <thead><tr><th></th><th></th><th>From</th><th>To</th><th>Length</th><th>Village</th><th>Survey Nos.</th><th>Compensation / Payment</th><th>Title Status</th><th>Encumbrance / Remarks</th><th>Possession</th><th>Hindrance</th></tr></thead>
         <tbody><tr><td colspan="12" class="loading">Loading land status…</td></tr></tbody>
       </table>
     </div>
@@ -221,32 +221,39 @@ const CATS = {
 };
 const FALLBACK_CAT={label:"Status not configured",hex:"#6a6a6a",bghex:"#e7e5df",enc:true,s:"STATUS NOT CONFIGURED"};
 
-/* ---- Work-status colour coding (drives chart, summary, table) ----
-   go        = Available        → work going on, no hindrance      (green)
-   pending   = Part available   → work going on, payments pending  (yellow)
-   stopped   = Not available, stopped by locals / protest / dispute (solid red)
-   awaiting  = Not available, awaiting approval / NOC / award / payment (hatched red)
-   structure = MJB / ROB span (grey) */
+/* ---- Hindrance colour coding (drives chart, summary, table, print) ----
+   go        = Available                                   → No Hindrance              (green)
+   pending   = Part available                              → Payments Pending          (yellow)
+   stopped   = Not available · locals / protest / dispute  → Stopped by Locals         (solid red)
+   noc       = Not available · Irrigation NOC / forest     → NOC / Approval Pending    (hatched blue)
+   award     = Not available · award / payment / other     → Award / Payments Pending  (hatched red)
+   structure = MJB / ROB span                              → grey */
 const STATES={
-  go:{label:"Work Going On · No Hindrance",s:"WORK GOING ON",hex:"#1e7b46",bg:"#cdebd6",hatch:false,enc:false},
-  pending:{label:"Work Going On · Payments Pending",s:"WORK ON · PAYMENT PENDING",hex:"#946800",bg:"#f9e6a4",hatch:false,enc:true},
-  stopped:{label:"No Work · Stopped by Locals / Dispute",s:"NO WORK · LOCALS",hex:"#b3261e",bg:"#f5c6bf",hatch:false,enc:true},
-  awaiting:{label:"No Work · Awaiting Approval / Award / Payment",s:"NO WORK · AWAITING",hex:"#b3261e",bg:"#fbe5e1",hatch:true,enc:true},
-  structure:{label:"Structure Span · MJB / ROB",s:"STRUCTURE SPAN",hex:"#66645e",bg:"#e2e0da",hatch:false,enc:false}
+  go:{label:"No Hindrance",s:"NO HINDRANCE",hex:"#1e7b46",bg:"#cdebd6",hatch:false,enc:false},
+  pending:{label:"Payments Pending",s:"PAYMENTS PENDING",hex:"#946800",bg:"#f9e6a4",hatch:false,enc:true},
+  stopped:{label:"Stopped by Locals",s:"STOPPED BY LOCALS",hex:"#b3261e",bg:"#f5c6bf",hatch:false,enc:true},
+  noc:{label:"NOC / Approval Pending",s:"NOC / APPROVAL PENDING",hex:"#1f4e8c",bg:"#dfe8f5",hatch:true,line:"#97b2db",solid:"#a9c0e2",enc:true},
+  award:{label:"Award / Payments Pending",s:"AWARD / PAYMENTS PENDING",hex:"#b3261e",bg:"#fbe5e1",hatch:true,line:"#e3968a",solid:"#f2b3a9",enc:true},
+  structure:{label:"MJB / ROB Span",s:"MJB / ROB SPAN",hex:"#66645e",bg:"#e2e0da",hatch:false,enc:false}
 };
-const STATE_ORDER=["go","pending","stopped","awaiting","structure"];
+const STATE_ORDER=["go","pending","stopped","noc","award","structure"];
 const LOCAL_RX=/local|protest|dispute|villager|farmer|temple/i;
 function workState(r){
   if(r.cat==="mjb"||r.cat==="rob")return "structure";
   const p=String(r.poss).trim().toLowerCase();
   if(p==="available")return "go";
   if(p==="part available")return "pending";
-  if(p==="not available")return (r.cat==="farmer_protest"||r.cat==="bodduraithanda_dispute"||LOCAL_RX.test(r.rem))?"stopped":"awaiting";
-  return (CATS[r.cat]&&!CATS[r.cat].enc)?"go":"awaiting";
+  if(p==="not available"){
+    if(r.cat==="irrigation_noc"||r.cat==="forest")return "noc";
+    if(r.cat==="farmer_protest"||r.cat==="bodduraithanda_dispute"||LOCAL_RX.test(r.rem))return "stopped";
+    return "award";
+  }
+  return (CATS[r.cat]&&!CATS[r.cat].enc)?"go":"award";
 }
 const HATCH_CSS=(base,line)=>`repeating-linear-gradient(135deg,${base} 0 5px,${line} 5px 8px)`;
-function swatchBg(k){const s=STATES[k];return s.hatch?HATCH_CSS(s.bg,"#e3968a"):s.bg}
-function solidBg(k){const s=STATES[k];return s.hatch?HATCH_CSS("#f2b3a9",s.hex):s.hex}
+function swatchBg(k){const s=STATES[k];return s.hatch?HATCH_CSS(s.bg,s.line):s.bg}
+function solidBg(k){const s=STATES[k];return s.hatch?HATCH_CSS(s.solid,s.hex):s.hex}
+function hatchDefs(pre,strong){return STATE_ORDER.filter(k=>STATES[k].hatch).map(k=>{const s=STATES[k];return `<pattern id="${pre}h_${k}" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="${strong?s.solid:s.bg}"/><line x1="0" y1="0" x2="0" y2="9" stroke="${strong?s.hex:s.line}" stroke-width="3"/></pattern>`}).join("")}
 
 let DATA=[];
 const PROJECT_START=189650;
@@ -359,7 +366,7 @@ function drawChart(bandOverride,mode){
   if(!DATA.length){if(P)host.innerHTML="";else svg.innerHTML="";return}
   const W=P?1580:chartWidth(),band=bandOverride||SCREEN_BAND,mn=Math.min(...DATA.map(r=>r.f)),mx=Math.max(...DATA.map(r=>r.t));
   const start=P?Math.floor(mn/1000)*1000:Math.floor(mn/band)*band,end=P?start+Math.ceil((mx-start)/band)*band:Math.ceil(mx/band)*band,rows=Math.max(1,Math.round((end-start)/band)),plotW=W-CH.L-CH.R,mPx=plotW/band,H=CH.PAD_T+rows*CH.ROW+10;
-  let g=`<defs><pattern id="${pre}hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#f0eee7"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b9b3a4" stroke-width="2"/></pattern><pattern id="${pre}hatchRed" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="${STATES.awaiting.bg}"/><line x1="0" y1="0" x2="0" y2="9" stroke="#e8a196" stroke-width="3"/></pattern></defs>`;
+  let g=`<defs><pattern id="${pre}hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#f0eee7"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b9b3a4" stroke-width="2"/></pattern>${hatchDefs(pre)}</defs>`;
   const defs=g,rowMarks=[];
   for(let i=0;i<rows;i++){
     const gStart=g.length;
@@ -368,8 +375,8 @@ function drawChart(bandOverride,mode){
     g+=`<line x1="${CH.L}" y1="${us}" x2="${W-CH.R}" y2="${us}" stroke="#13233d" stroke-width="1.2"/><line x1="${CH.L}" y1="${rsY}" x2="${W-CH.R}" y2="${rsY}" stroke="#13233d" stroke-width="1.2"/>`;
     g+=`<text x="${CH.L-7}" y="${us+3.5}" text-anchor="end" font-size="9.5" fill="#13233d">U/S</text><text x="${CH.L-7}" y="${rsY+3.5}" text-anchor="end" font-size="9.5" fill="#13233d">R/S</text><text x="${CH.L-7}" y="${pcl+3.5}" text-anchor="end" font-size="9.5" fill="#b0341c" font-weight="600">PCL</text>`;
     DATA.forEach(r=>{
-      const a=Math.max(r.f,rs),b=Math.min(r.t,re);if(!(b>a))return;const c=CATS[r.cat]||FALLBACK_CAT,st=STATES[r.ws]||STATES.awaiting,x1=X(a),x2=X(b),w=Math.max(1.5,x2-x1),cid=pre+"c"+String(r.id).replace(/[^a-zA-Z0-9]/g,"")+"_"+i,pad=5,aw=w-pad*2,tx=x1+pad;
-      g+=`<g class="seg${selectionActive()&&!rowIncludedInTotal(r)?" dim":""}${MANUAL_SELECTED.has(String(r.id))?" manual":""}" data-id="${esc(r.id)}"><title>${esc(fmt(r.f))} – ${esc(fmt(r.t))} (${km(r.t-r.f)} km)\n${esc(st.label)}\n${esc(c.label)}${r.v!=="—"?"\n"+esc(r.v):""}${r.sy!=="—"?" · Sy.No "+esc(r.sy):""}${r.rem?"\n"+esc(r.rem):""}</title><clipPath id="${cid}"><rect x="${x1}" y="${us}" width="${w}" height="${rsY-us}"/></clipPath><rect class="segbox" x="${x1}" y="${us}" width="${w}" height="${rsY-us}" fill="${r.cat==="__unknown"?`url(#${pre}hatch)`:st.hatch?`url(#${pre}hatchRed)`:st.bg}" stroke="#13233d" stroke-width="${r.f>=rs?1:0}" stroke-opacity=".55"/><line x1="${x1}" y1="${us}" x2="${x1}" y2="${rsY}" stroke="#13233d" stroke-width="1.1"/><line x1="${x2}" y1="${us}" x2="${x2}" y2="${rsY}" stroke="#13233d" stroke-width="1.1"/><g clip-path="url(#${cid})">`;
+      const a=Math.max(r.f,rs),b=Math.min(r.t,re);if(!(b>a))return;const c=CATS[r.cat]||FALLBACK_CAT,st=STATES[r.ws]||STATES.award,x1=X(a),x2=X(b),w=Math.max(1.5,x2-x1),cid=pre+"c"+String(r.id).replace(/[^a-zA-Z0-9]/g,"")+"_"+i,pad=5,aw=w-pad*2,tx=x1+pad;
+      g+=`<g class="seg${selectionActive()&&!rowIncludedInTotal(r)?" dim":""}${MANUAL_SELECTED.has(String(r.id))?" manual":""}" data-id="${esc(r.id)}"><title>${esc(fmt(r.f))} – ${esc(fmt(r.t))} (${km(r.t-r.f)} km)\n${esc(st.label)}\n${esc(c.label)}${r.v!=="—"?"\n"+esc(r.v):""}${r.sy!=="—"?" · Sy.No "+esc(r.sy):""}${r.rem?"\n"+esc(r.rem):""}</title><clipPath id="${cid}"><rect x="${x1}" y="${us}" width="${w}" height="${rsY-us}"/></clipPath><rect class="segbox" x="${x1}" y="${us}" width="${w}" height="${rsY-us}" fill="${r.cat==="__unknown"?`url(#${pre}hatch)`:st.hatch?`url(#${pre}h_${r.ws})`:st.bg}" stroke="#13233d" stroke-width="${r.f>=rs?1:0}" stroke-opacity=".55"/><line x1="${x1}" y1="${us}" x2="${x1}" y2="${rsY}" stroke="#13233d" stroke-width="1.1"/><line x1="${x2}" y1="${us}" x2="${x2}" y2="${rsY}" stroke="#13233d" stroke-width="1.1"/><g clip-path="url(#${cid})">`;
       if(aw>20){const o={bold:true,ls:.4},full=st.label.toUpperCase(),shrt=st.s.toUpperCase();let lbl="",lfs=10.5;for(const fs of [10.5,9.4,8.4]){if(tw(full,fs,o)<=aw){lbl=full;lfs=fs;break}if(tw(shrt,fs,o)<=aw){lbl=shrt;lfs=fs;break}}if(!lbl){lbl=fit(shrt,aw,8.4,o);lfs=8.4}if(lbl)g+=`<text x="${tx}" y="${us+15}" font-size="${lfs}" font-weight="600" letter-spacing=".4" fill="${st.hex}">${esc(lbl)}</text>`}
       {const o={mono:true},ch=pick([fmt(r.f)+" – "+fmt(r.t)+" · "+km(r.t-r.f)+" km",fmt(r.f)+" – "+fmt(r.t),km(r.t-r.f)+" km"],aw,9,o);if(ch&&tw(ch,9,o)<=aw)g+=`<text class="num" x="${tx}" y="${us+30}" font-size="9" fill="#6d7688">${esc(ch)}</text>`}
       let yy=pcl+15;if(r.v!=="—"){const o={bold:true},vv=pick([r.v+(r.sy!=="—"?" · Sy.No "+r.sy:""),r.v],aw,9.5,o);if(vv&&tw(vv,9.5,o)<=aw){g+=`<text x="${tx}" y="${yy}" font-size="9.5" font-weight="600" fill="#13233d">${esc(vv)}</text>`;yy+=13}}
@@ -380,22 +387,22 @@ function drawChart(bandOverride,mode){
     g+=`<line x1="${CH.L}" y1="${ax}" x2="${W-CH.R}" y2="${ax}" stroke="#c9c3b2" stroke-width="1"/>`;const lblW=46,every=Math.max(1,Math.ceil(lblW/(step*mPx)));let k=0;for(let m=rs;m<=re;m+=step,k++){const x=X(m),major=m%1000===0;g+=`<line x1="${x}" y1="${ax}" x2="${x}" y2="${ax+(major?6:3.5)}" stroke="${major?"#13233d":"#c9c3b2"}" stroke-width="1"/>`;if((k%every===0||major)&&x<=W-CH.R-4&&x>=CH.L-4)g+=`<text class="num" x="${x}" y="${ax+17}" font-size="${major?9.2:8.4}" fill="${major?"#13233d":"#8d95a6"}" text-anchor="middle" font-weight="${major?600:400}">${fmt(m)}</text>`}g+=`</g>`;
     rowMarks.push(g.slice(gStart));
   }
-  if(P){host.innerHTML=rowMarks.map((m,i)=>`<svg class="strip-row" xmlns="http://www.w3.org/2000/svg" viewBox="0 ${CH.PAD_T+i*CH.ROW} ${W} 141" preserveAspectRatio="xMinYMin meet">${defs.replace(/id="p(hatch|hatchRed)"/g,(x,n)=>`id="p${n}"`)}${m}</svg>`).join("");return}
+  if(P){host.innerHTML=rowMarks.map((m,i)=>`<svg class="strip-row" xmlns="http://www.w3.org/2000/svg" viewBox="0 ${CH.PAD_T+i*CH.ROW} ${W} 141" preserveAspectRatio="xMinYMin meet">${defs}${m}</svg>`).join("");return}
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("width",W);svg.setAttribute("height",H);svg.innerHTML=g;svg.querySelectorAll(".seg").forEach(el=>el.addEventListener("click",e=>openReachPopover(e,el.dataset.id)));
 }
 
 function drawOverview(){
   const host=$("#overviewPrint"); if(!host||!DATA.length)return;
   const W=1500,L=40,R=20,y=34,h=30,pw=W-L-R,X=m=>L+(m-PROJECT_START)/PROJECT_LENGTH*pw;
-  let g=`<defs><pattern id="ohatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f2b3a9"/><line x1="0" y1="0" x2="0" y2="8" stroke="${STATES.awaiting.hex}" stroke-width="3"/></pattern></defs>`;
+  let g=`<defs>${hatchDefs("o",true)}</defs>`;
   g+=`<text x="${L}" y="14" font-size="12" font-weight="700" fill="#13233d" letter-spacing="1.5">FULL LENGTH OVERVIEW · CH. ${fmt(PROJECT_START)} – ${fmt(PROJECT_END)}</text>`;
-  DATA.forEach(r=>{const st=STATES[r.ws]||STATES.awaiting,x1=X(r.f),x2=X(r.t);g+=`<rect x="${x1}" y="${y}" width="${Math.max(.8,x2-x1)}" height="${h}" fill="${st.hatch?"url(#ohatch)":st.hex}"/>`});
+  DATA.forEach(r=>{const st=STATES[r.ws]||STATES.award,x1=X(r.f),x2=X(r.t);g+=`<rect x="${x1}" y="${y}" width="${Math.max(.8,x2-x1)}" height="${h}" fill="${st.hatch?`url(#oh_${r.ws})`:st.hex}"/>`});
   g+=`<rect x="${L}" y="${y}" width="${pw}" height="${h}" fill="none" stroke="#13233d" stroke-width="1"/>`;
   for(let k=Math.ceil(PROJECT_START/1000)*1000;k<=PROJECT_END;k+=1000){const x=X(k);g+=`<line x1="${x}" y1="${y+h}" x2="${x}" y2="${y+h+6}" stroke="#13233d"/><text class="num" x="${x}" y="${y+h+19}" font-size="11" text-anchor="middle" fill="#13233d">${k/1000}</text>`}
-  // label each red block (merged contiguous reaches with same state) above the bar
+  // label each hindrance block (merged contiguous reaches with same state) above the bar
   const blocks=[];DATA.forEach(r=>{const b=blocks[blocks.length-1];if(b&&b.ws===r.ws&&Math.abs(b.t-r.f)<1)b.t=r.t;else blocks.push({ws:r.ws,f:r.f,t:r.t})});
-  let lastX=-99;blocks.filter(b=>b.ws==="stopped"||b.ws==="awaiting").forEach(b=>{const x=(X(b.f)+X(b.t))/2;if(x-lastX<58)return;lastX=x;g+=`<line x1="${x}" y1="${y-2}" x2="${x}" y2="${y-8}" stroke="#b3261e"/><text class="num" x="${x}" y="${y-11}" font-size="9.5" text-anchor="middle" fill="#b3261e">${(b.t-b.f>=1000?((b.t-b.f)/1000).toFixed(2)+" km":Math.round(b.t-b.f)+" m")}</text>`});
-  host.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${y+h+26}" style="display:block;width:100%;height:auto">${g}</svg><div class="ov-note">Red figures above the bar = length of each continuous no-work block · km marks below.</div>`;
+  let lastX=-99;blocks.filter(b=>["stopped","noc","award"].includes(b.ws)).forEach(b=>{const x=(X(b.f)+X(b.t))/2,col=STATES[b.ws].hex;if(x-lastX<58)return;lastX=x;g+=`<line x1="${x}" y1="${y-2}" x2="${x}" y2="${y-8}" stroke="${col}"/><text class="num" x="${x}" y="${y-11}" font-size="9.5" text-anchor="middle" fill="${col}">${(b.t-b.f>=1000?((b.t-b.f)/1000).toFixed(2)+" km":Math.round(b.t-b.f)+" m")}</text>`});
+  host.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${y+h+26}" style="display:block;width:100%;height:auto">${g}</svg><div class="ov-note">Figures above the bar = length of each continuous hindrance (red / blue) · km marks below.</div>`;
 }
 function checks(){
   if(!DATA.length)return;sortData();const out=[];DATA.forEach((r,i)=>{const n=DATA[i+1];if(!n)return;if(n.f>r.t)out.push(`Gap of ${n.f-r.t} m between ${fmt(r.t)} and ${fmt(n.f)} — no land status recorded.`);if(n.f<r.t)out.push(`Overlap of ${r.t-n.f} m at ${fmt(n.f)} – ${fmt(r.t)} (rows ${i+1} & ${i+2}).`)});
@@ -403,7 +410,7 @@ function checks(){
 }
 
 function drawTable(){
-  $("#tbl tbody").innerHTML=DATA.map((r,i)=>{const c=CATS[r.cat]||FALLBACK_CAT,st=STATES[r.ws]||STATES.awaiting;return `<tr data-id="${esc(r.id)}" class="${MANUAL_SELECTED.has(String(r.id))?"manual-row":""}" style="${selectionActive()&&!rowIncludedInTotal(r)?"opacity:.35":""}"><td class="rownum">${i+1}</td><td class="dot" style="background:${solidBg(r.ws)}"></td><td class="ch">${fmt(r.f)}</td><td class="ch">${fmt(r.t)}</td><td class="len">${km(r.t-r.f)}</td><td>${esc(r.v)}</td><td>${esc(r.sy)}</td><td>${esc(r.comp)}</td><td>${esc(r.title)}</td><td>${esc(val(r.rem))}</td><td>${esc(r.poss)}</td><td class="cat"><div class="ws" style="color:${st.hex}"><span class="wsdot" style="background:${swatchBg(r.ws)};border-color:${st.hex}"></span><span class="full">${esc(st.label)}</span><span class="short">${esc(st.s)}</span></div><div class="sc">${esc(c.label)}</div></td></tr>`}).join("");
+  $("#tbl tbody").innerHTML=DATA.map((r,i)=>{const c=CATS[r.cat]||FALLBACK_CAT,st=STATES[r.ws]||STATES.award;return `<tr data-id="${esc(r.id)}" class="${MANUAL_SELECTED.has(String(r.id))?"manual-row":""}" style="${selectionActive()&&!rowIncludedInTotal(r)?"opacity:.35":""}"><td class="rownum">${i+1}</td><td class="dot" style="background:${solidBg(r.ws)}"></td><td class="ch">${fmt(r.f)}</td><td class="ch">${fmt(r.t)}</td><td class="len">${km(r.t-r.f)}</td><td>${esc(r.v)}</td><td>${esc(r.sy)}</td><td>${esc(r.comp)}</td><td>${esc(r.title)}</td><td>${esc(val(r.rem))}</td><td>${esc(r.poss)}</td><td class="cat"><div class="ws" style="color:${st.hex}"><span class="wsdot" style="background:${swatchBg(r.ws)};border-color:${st.hex}"></span><span class="full">${esc(st.label)}</span><span class="short">${esc(st.s)}</span></div><div class="sc">${esc(c.label)}</div></td></tr>`}).join("");
 }
 function openReachPopover(e,id){
   const r=DATA.find(x=>String(x.id)===String(id)); if(!r)return;
@@ -412,7 +419,7 @@ function openReachPopover(e,id){
   const coveredByStatus=SELECTED.has(r.ws);
   pop.innerHTML=`
     <div class="rp-title">${esc(fmt(r.f))} – ${esc(fmt(r.t))} · ${km(r.t-r.f)} km</div>
-    <div class="rp-status"><b style="color:${(STATES[r.ws]||STATES.awaiting).hex}">${esc((STATES[r.ws]||STATES.awaiting).label)}</b><br>${esc(c.label)}${coveredByStatus?'<br><small>This reach is already included through the selected status.</small>':''}</div>
+    <div class="rp-status"><b style="color:${(STATES[r.ws]||STATES.award).hex}">${esc((STATES[r.ws]||STATES.award).label)}</b><br>${esc(c.label)}${coveredByStatus?'<br><small>This reach is already included through the selected status.</small>':''}</div>
     <div class="rp-actions">
       <button class="${isManual?'remove':'add'}" data-rp-toggle="${esc(r.id)}">${isManual?'Remove from Total':'Add to Total'}</button>
       <button class="ghost" data-rp-locate="${esc(r.id)}">Locate in Register</button>
@@ -458,8 +465,8 @@ $("#bClearSelection").addEventListener("click",()=>{SELECTED.clear();MANUAL_SELE
 
 $("#bCsv").addEventListener("click",()=>{
   const q=s=>`"${String(s??"").replace(/"/g,'""')}"`;
-  const head=["From","To","Length (km)","Village","Survey Nos","Compensation / Payment","Title Status","Remarks","Possession","Work Status","Status Class"];
-  const rows=DATA.map(r=>[fmt(r.f),fmt(r.t),km(r.t-r.f),r.v,r.sy,r.comp,r.title,r.rem,r.poss,(STATES[r.ws]||STATES.awaiting).label,(CATS[r.cat]||FALLBACK_CAT).label].map(q).join(","));
+  const head=["From","To","Length (km)","Village","Survey Nos","Compensation / Payment","Title Status","Remarks","Possession","Hindrance","Status Class"];
+  const rows=DATA.map(r=>[fmt(r.f),fmt(r.t),km(r.t-r.f),r.v,r.sy,r.comp,r.title,r.rem,r.poss,(STATES[r.ws]||STATES.award).label,(CATS[r.cat]||FALLBACK_CAT).label].map(q).join(","));
   dl("NH163G_Warangal_Khammam_PkgIII_land_status.csv","text/csv;charset=utf-8",[head.map(q).join(","),...rows].join("\r\n"));
 });
 
