@@ -48,7 +48,7 @@ section.panel{margin-top:18px;border:1.5px solid var(--ink);background:var(--pap
 .panel-h h2{margin:0;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
 .panel-h .note{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint)}.panel-b{padding:14px}
 .statbar{display:flex;height:26px;border:1px solid var(--ink);margin-bottom:12px;overflow:hidden}
-.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
 .chip{display:grid;grid-template-columns:16px 14px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;row-gap:6px;align-items:start;border:1px solid var(--rule);background:#fff;padding:10px 11px;min-height:82px;cursor:pointer;transition:box-shadow .12s ease,opacity .12s ease,border-color .12s ease}
 .chip:hover{border-color:var(--ink-soft)}
 .chip.selected{box-shadow:inset 0 0 0 1.5px var(--ink);background:#fffdf6}
@@ -57,7 +57,8 @@ section.panel{margin-top:18px;border:1.5px solid var(--ink);background:var(--pap
 .chip .lbl{grid-column:3;grid-row:1;font-size:12px;line-height:1.3;font-weight:500;overflow-wrap:normal;word-break:normal}
 .chip .num{grid-column:3;grid-row:2;text-align:left;font-family:var(--mono);font-size:12.5px;font-weight:600;white-space:normal}
 .chip .num small{display:inline;font-weight:400;font-size:9.5px;color:var(--ink-faint);margin-left:7px}
-@media(max-width:1400px) and (min-width:901px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1400px) and (min-width:1101px){.chips{grid-template-columns:repeat(5,minmax(0,1fr))}.chip .lbl{font-size:11.5px}}
+@media(max-width:1100px) and (min-width:901px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px) and (min-width:601px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .selectionbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--rule);background:#fff;padding:9px 10px;margin-bottom:10px}
 .selectionbar .metric{font-family:var(--mono);font-size:11px;color:var(--ink-soft)}
@@ -66,6 +67,10 @@ section.panel{margin-top:18px;border:1.5px solid var(--ink);background:var(--pap
 .selectionbar .actions{margin-left:auto;display:flex;gap:6px}
 .selectionbar button{padding:5px 8px;font-size:9.5px}
 .seg.dim{opacity:.18}
+.wsdot{display:inline-block;width:9px;height:9px;border:1px solid rgba(0,0,0,.3);margin-right:5px;vertical-align:-1px}
+td.cat .ws{font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:0;margin-bottom:3px}
+td.cat .sc{font-weight:500;color:var(--ink-faint);font-size:10px}
+.legend-note{font-family:var(--mono);font-size:10px;color:var(--ink-faint);margin-top:9px;line-height:1.5}
 
 .chartscroll{overflow-x:auto}svg.strip{display:block;width:100%;height:auto;background:#fff}svg.strip text{font-family:var(--sans);font-variant-ligatures:none}svg.strip text.num{font-family:var(--mono)}
 .seg{cursor:pointer}.seg:hover .segbox{filter:brightness(.96)}
@@ -89,7 +94,7 @@ th,td{border:1px solid var(--rule-soft);padding:6px 7px;vertical-align:top;text-
 thead th{background:#eeeadf;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);position:sticky;top:0;z-index:2;border-color:var(--rule)}
 tbody tr:nth-child(even) td{background:#fcfbf7}tbody tr.flash td{background:#fff2c9 !important;transition:background .1s}
 td.rownum{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);text-align:center}td.dot{padding:0}td.ch,td.len{font-family:var(--mono);white-space:nowrap}td.len{text-align:right;color:var(--ink-soft)}td.cat{font-family:var(--mono);font-size:10.5px;font-weight:600}
-@media(max-width:600px){.wrap{padding:14px 10px 60px}.mast .blk{flex:1 1 50%;border-top:1px solid var(--rule)}.mast .blk.grow{flex:1 1 100%;border-top:0}.chips{grid-template-columns:1fr}h1{font-size:20px}.toolbar{flex-wrap:wrap}.live{flex:1 1 100%}}
+@media(max-width:600px){.chip{min-height:0;padding:9px 10px}.selectionbar .actions{margin-left:0}.wrap{padding:14px 10px 60px}.mast .blk{flex:1 1 50%;border-top:1px solid var(--rule)}.mast .blk.grow{flex:1 1 100%;border-top:0}.chips{grid-template-columns:1fr}h1{font-size:20px}.toolbar{flex-wrap:wrap}.live{flex:1 1 100%}}
 
 @page{size:A4 landscape;margin:7mm}
 @media print{
@@ -98,7 +103,7 @@ td.rownum{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);text-a
   header.sheet,section.panel{box-shadow:none!important;border:0.6pt solid #27364c!important;margin-top:4mm!important;background:#fff!important}
   header.sheet{margin-top:0!important;break-inside:avoid}.mast .blk{padding:2.2mm 3mm}.eyebrow{font-size:6.5pt}h1{font-size:15pt}.sub{font-size:7.5pt}.kv{font-size:6pt}.kvv{font-size:9pt}
   .panel-h{padding:1.6mm 2.5mm;background:#f1f1ee!important}.panel-h h2{font-size:7pt}.panel-h .note{font-size:6pt}.panel-b{padding:2.2mm}
-  #summaryPanel{break-inside:avoid}.selectionbar{padding:1.5mm 2mm;margin-bottom:2mm}.selectionbar .metric{font-size:6pt}.selectionbar .metric strong{font-size:8pt}.selectionbar .actions{display:none}.statbar{height:5mm;margin-bottom:2mm}.chips{grid-template-columns:repeat(4,1fr);gap:1.2mm}.chip{display:grid;grid-template-columns:3mm 1fr;grid-template-rows:auto auto;padding:1.3mm 1.5mm;column-gap:1.4mm;row-gap:.6mm;min-height:0;cursor:default}.chip input[type=checkbox]{display:none}.chip .sw{grid-column:1;grid-row:1;width:3mm;height:3mm}.chip .lbl{grid-column:2;grid-row:1;font-size:6.3pt;line-height:1.15}.chip .num{grid-column:2;grid-row:2;font-size:6.2pt}.chip .num small{font-size:5.2pt;margin-left:1.2mm}
+  #summaryPanel{break-inside:avoid}.selectionbar{padding:1.5mm 2mm;margin-bottom:2mm}.selectionbar .metric{font-size:6pt}.selectionbar .metric strong{font-size:8pt}.selectionbar .actions{display:none}.statbar{height:5mm;margin-bottom:2mm}.chips{grid-template-columns:repeat(5,1fr);gap:1.2mm}.chip{display:grid;grid-template-columns:3mm 1fr;grid-template-rows:auto auto;padding:1.3mm 1.5mm;column-gap:1.4mm;row-gap:.6mm;min-height:0;cursor:default}.chip input[type=checkbox]{display:none}.chip .sw{grid-column:1;grid-row:1;width:3mm;height:3mm}.chip .lbl{grid-column:2;grid-row:1;font-size:6.3pt;line-height:1.15}.chip .num{grid-column:2;grid-row:2;font-size:6.2pt}.chip .num small{font-size:5.2pt;margin-left:1.2mm}
   #chartPanel{break-before:page;break-inside:auto}.chartscroll{overflow:visible!important}svg.strip{width:100%!important;height:auto!important;max-width:100%!important}
   #continuityPanel{break-inside:avoid}.warn{font-size:6.5pt;padding:1mm 1.5mm;margin-bottom:1mm}
   #registerPanel{break-before:page;border:0!important}.tblwrap{overflow:visible!important}
@@ -141,6 +146,7 @@ td.rownum{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);text-a
     </div>
     <div class="statbar" id="statbar"></div>
     <div class="chips" id="chips"></div>
+    <div class="legend-note">Green = work going on · Yellow = work going on, payments pending · Red = no work (solid: locals / dispute; hatched: awaiting approval, award or payment) · Grey = MJB / ROB span</div>
   </div>
 </section>
 
@@ -162,7 +168,7 @@ td.rownum{font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);text-a
         <colgroup>
           <col class="c-num"><col class="c-dot"><col class="c-ch"><col class="c-ch"><col class="c-len"><col class="c-vil"><col class="c-sy"><col class="c-comp"><col class="c-title"><col class="c-rem"><col class="c-poss"><col class="c-cat">
         </colgroup>
-        <thead><tr><th></th><th></th><th>From</th><th>To</th><th>Length</th><th>Village</th><th>Survey Nos.</th><th>Compensation / Payment</th><th>Title Status</th><th>Encumbrance / Remarks</th><th>Possession</th><th>Status Class</th></tr></thead>
+        <thead><tr><th></th><th></th><th>From</th><th>To</th><th>Length</th><th>Village</th><th>Survey Nos.</th><th>Compensation / Payment</th><th>Title Status</th><th>Encumbrance / Remarks</th><th>Possession</th><th>Work Status</th></tr></thead>
         <tbody><tr><td colspan="12" class="loading">Loading land status…</td></tr></tbody>
       </table>
     </div>
@@ -203,6 +209,33 @@ const CATS = {
 };
 const FALLBACK_CAT={label:"Status not configured",hex:"#6a6a6a",bghex:"#e7e5df",enc:true,s:"STATUS NOT CONFIGURED"};
 
+/* ---- Work-status colour coding (drives chart, summary, table) ----
+   go        = Available        → work going on, no hindrance      (green)
+   pending   = Part available   → work going on, payments pending  (yellow)
+   stopped   = Not available, stopped by locals / protest / dispute (solid red)
+   awaiting  = Not available, awaiting approval / NOC / award / payment (hatched red)
+   structure = MJB / ROB span (grey) */
+const STATES={
+  go:{label:"Work Going On · No Hindrance",s:"WORK GOING ON",hex:"#1e7b46",bg:"#cdebd6",hatch:false,enc:false},
+  pending:{label:"Work Going On · Payments Pending",s:"WORK ON · PAYMENT PENDING",hex:"#946800",bg:"#f9e6a4",hatch:false,enc:true},
+  stopped:{label:"No Work · Stopped by Locals / Dispute",s:"NO WORK · LOCALS",hex:"#b3261e",bg:"#f5c6bf",hatch:false,enc:true},
+  awaiting:{label:"No Work · Awaiting Approval / Award / Payment",s:"NO WORK · AWAITING",hex:"#b3261e",bg:"#fbe5e1",hatch:true,enc:true},
+  structure:{label:"Structure Span · MJB / ROB",s:"STRUCTURE SPAN",hex:"#66645e",bg:"#e2e0da",hatch:false,enc:false}
+};
+const STATE_ORDER=["go","pending","stopped","awaiting","structure"];
+const LOCAL_RX=/local|protest|dispute|villager|farmer|temple/i;
+function workState(r){
+  if(r.cat==="mjb"||r.cat==="rob")return "structure";
+  const p=String(r.poss).trim().toLowerCase();
+  if(p==="available")return "go";
+  if(p==="part available")return "pending";
+  if(p==="not available")return (r.cat==="farmer_protest"||r.cat==="bodduraithanda_dispute"||LOCAL_RX.test(r.rem))?"stopped":"awaiting";
+  return (CATS[r.cat]&&!CATS[r.cat].enc)?"go":"awaiting";
+}
+const HATCH_CSS=(base,line)=>`repeating-linear-gradient(135deg,${base} 0 5px,${line} 5px 8px)`;
+function swatchBg(k){const s=STATES[k];return s.hatch?HATCH_CSS(s.bg,"#e3968a"):s.bg}
+function solidBg(k){const s=STATES[k];return s.hatch?HATCH_CSS("#f2b3a9",s.hex):s.hex}
+
 let DATA=[];
 const PROJECT_START=189650;
 const PROJECT_END=220480;
@@ -230,7 +263,7 @@ function normalise(rows){
     id:r.id||String(i+1), f:Number(r.from_chainage), t:Number(r.to_chainage),
     v:val(r.village), sy:val(r.survey_nos), comp:val(r.compensation_status), title:val(r.title_status),
     rem:r.remarks||"", poss:val(r.possession_status), cat:CATS[r.status_class]?r.status_class:"__unknown"
-  })).filter(r=>Number.isFinite(r.f)&&Number.isFinite(r.t)&&r.t>r.f);
+  })).filter(r=>Number.isFinite(r.f)&&Number.isFinite(r.t)&&r.t>r.f).map(r=>(r.ws=workState(r),r));
 }
 
 async function loadFromSupabase(){
@@ -253,26 +286,26 @@ async function loadFromSupabase(){
 function summary(){
   if(!DATA.length)return;
   const mapped=DATA.reduce((sum,r)=>sum+Math.max(0,r.t-r.f),0),by={};
-  DATA.forEach(r=>by[r.cat]=(by[r.cat]||0)+Math.max(0,r.t-r.f));
-  const enc=DATA.filter(r=>CATS[r.cat]?.enc).reduce((sum,r)=>sum+Math.max(0,r.t-r.f),0);
+  DATA.forEach(r=>by[r.ws]=(by[r.ws]||0)+Math.max(0,r.t-r.f));
+  const enc=DATA.filter(r=>STATES[r.ws]?.enc).reduce((sum,r)=>sum+Math.max(0,r.t-r.f),0);
   const mn=Math.min(...DATA.map(r=>r.f)),mx=Math.max(...DATA.map(r=>r.t));
   $("#mRange").textContent=fmt(mn)+" → "+fmt(mx);
   $("#mLen").textContent=km(mapped)+" km";
   $("#mSeg").textContent=DATA.length;
   $("#mEnc").innerHTML=km(enc)+" km <span style='font-size:10px;color:var(--ink-faint)'>"+(enc/PROJECT_LENGTH*100).toFixed(2)+"%</span>";
 
-  const activeCats=Object.keys(CATS).filter(k=>(by[k]||0)>0);
+  const activeCats=STATE_ORDER.filter(k=>(by[k]||0)>0);
   // If a category disappears from the live data, also remove it from the current selection.
   [...SELECTED].forEach(k=>{if(!activeCats.includes(k))SELECTED.delete(k)});
 
-  $("#statbar").innerHTML=activeCats.map(k=>`<div title="${esc(CATS[k].label)} — ${km(by[k])} km" style="flex:${by[k]} 0 0;background:${CATS[k].hex}"></div>`).join("");
+  $("#statbar").innerHTML=activeCats.map(k=>`<div title="${esc(STATES[k].label)} — ${km(by[k])} km" style="flex:${by[k]} 0 0;background:${solidBg(k)}"></div>`).join("");
 
   $("#chips").innerHTML=activeCats.map(k=>{
-    const L=by[k]||0,n=DATA.filter(r=>r.cat===k).length,checked=SELECTED.has(k);
+    const L=by[k]||0,n=DATA.filter(r=>r.ws===k).length,checked=SELECTED.has(k);
     return `<label class="chip ${checked?'selected':''}">
       <input type="checkbox" data-status="${k}" ${checked?'checked':''}>
-      <span class="sw" style="background:${CATS[k].bghex};border-color:${CATS[k].hex}"></span>
-      <span class="lbl">${esc(CATS[k].label)}</span>
+      <span class="sw" style="background:${swatchBg(k)};border-color:${STATES[k].hex}"></span>
+      <span class="lbl">${esc(STATES[k].label)}</span>
       <span class="num">${km(L)} km<small>${n} reach${n===1?'':'es'} · ${(L/PROJECT_LENGTH*100).toFixed(2)}%</small></span>
     </label>`;
   }).join("");
@@ -281,7 +314,7 @@ function summary(){
 }
 
 function rowIncludedInTotal(r){
-  return SELECTED.has(r.cat) || MANUAL_SELECTED.has(String(r.id));
+  return SELECTED.has(r.ws) || MANUAL_SELECTED.has(String(r.id));
 }
 
 function updateSelectedMetric(mappedOverride){
@@ -289,7 +322,7 @@ function updateSelectedMetric(mappedOverride){
   const included=DATA.filter(rowIncludedInTotal);
   const selectedLength=included.reduce((sum,r)=>sum+Math.max(0,r.t-r.f),0);
   const selectedPct=PROJECT_LENGTH?selectedLength/PROJECT_LENGTH*100:0;
-  const manualOnly=DATA.filter(r=>MANUAL_SELECTED.has(String(r.id))&&!SELECTED.has(r.cat)).length;
+  const manualOnly=DATA.filter(r=>MANUAL_SELECTED.has(String(r.id))&&!SELECTED.has(r.ws)).length;
   const extra=manualOnly?` · ${manualOnly} individually added reach${manualOnly===1?'':'es'}`:'';
   $("#selectedMetric").innerHTML=`<strong>${km(selectedLength)} km</strong> selected · ${selectedPct.toFixed(2)}% of total project length<small>Status selections${extra} · Project length: ${km(PROJECT_LENGTH)} km · Ch. ${fmt(PROJECT_START)} to ${fmt(PROJECT_END)}</small>`;
   $("#mappedMetric").innerHTML=`<strong>${km(mapped)} km</strong> mapped · ${(mapped/PROJECT_LENGTH*100).toFixed(2)}%<small>Mapped register coverage</small>`;
@@ -313,16 +346,16 @@ function drawChart(bandOverride){
   const svg=$("#strip"); if(!DATA.length){svg.innerHTML="";return}
   const W=chartWidth(),band=bandOverride||SCREEN_BAND,mn=Math.min(...DATA.map(r=>r.f)),mx=Math.max(...DATA.map(r=>r.t));
   const start=Math.floor(mn/band)*band,end=Math.ceil(mx/band)*band,rows=Math.max(1,Math.round((end-start)/band)),plotW=W-CH.L-CH.R,mPx=plotW/band,H=CH.PAD_T+rows*CH.ROW+10;
-  let g=`<defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#f0eee7"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b9b3a4" stroke-width="2"/></pattern></defs>`;
+  let g=`<defs><pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#f0eee7"/><line x1="0" y1="0" x2="0" y2="7" stroke="#b9b3a4" stroke-width="2"/></pattern><pattern id="hatchRed" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="${STATES.awaiting.bg}"/><line x1="0" y1="0" x2="0" y2="9" stroke="#e8a196" stroke-width="3"/></pattern></defs>`;
   for(let i=0;i<rows;i++){
     const rs=start+i*band,re=rs+band,y0=CH.PAD_T+i*CH.ROW,us=y0+16,pcl=y0+60,rsY=y0+104,ax=y0+120,X=m=>CH.L+(m-rs)*mPx;
     g+=`<g><text class="num" x="4" y="${y0+10}" font-size="10" fill="#8d95a6" letter-spacing="1.2">${band>=1000?"KM "+Math.floor(rs/1000)+(band>=2000?"–"+Math.floor((re-1)/1000):""):"KM "+fmt(rs)}</text>`;
     g+=`<line x1="${CH.L}" y1="${us}" x2="${W-CH.R}" y2="${us}" stroke="#13233d" stroke-width="1.2"/><line x1="${CH.L}" y1="${rsY}" x2="${W-CH.R}" y2="${rsY}" stroke="#13233d" stroke-width="1.2"/>`;
     g+=`<text x="${CH.L-7}" y="${us+3.5}" text-anchor="end" font-size="9.5" fill="#13233d">U/S</text><text x="${CH.L-7}" y="${rsY+3.5}" text-anchor="end" font-size="9.5" fill="#13233d">R/S</text><text x="${CH.L-7}" y="${pcl+3.5}" text-anchor="end" font-size="9.5" fill="#b0341c" font-weight="600">PCL</text>`;
     DATA.forEach(r=>{
-      const a=Math.max(r.f,rs),b=Math.min(r.t,re);if(!(b>a))return;const c=CATS[r.cat]||FALLBACK_CAT,x1=X(a),x2=X(b),w=Math.max(1.5,x2-x1),cid="c"+String(r.id).replace(/[^a-zA-Z0-9]/g,"")+"_"+i,pad=5,aw=w-pad*2,tx=x1+pad;
-      g+=`<g class="seg${selectionActive()&&!rowIncludedInTotal(r)?" dim":""}${MANUAL_SELECTED.has(String(r.id))?" manual":""}" data-id="${esc(r.id)}"><title>${esc(fmt(r.f))} – ${esc(fmt(r.t))} (${km(r.t-r.f)} km)\n${esc(c.label)}${r.v!=="—"?"\n"+esc(r.v):""}${r.sy!=="—"?" · Sy.No "+esc(r.sy):""}${r.rem?"\n"+esc(r.rem):""}</title><clipPath id="${cid}"><rect x="${x1}" y="${us}" width="${w}" height="${rsY-us}"/></clipPath><rect class="segbox" x="${x1}" y="${us}" width="${w}" height="${rsY-us}" fill="${r.cat==="__unknown"?"url(#hatch)":c.bghex}" stroke="#13233d" stroke-width="${r.f>=rs?1:0}" stroke-opacity=".55"/><line x1="${x1}" y1="${us}" x2="${x1}" y2="${rsY}" stroke="#13233d" stroke-width="1.1"/><line x1="${x2}" y1="${us}" x2="${x2}" y2="${rsY}" stroke="#13233d" stroke-width="1.1"/><g clip-path="url(#${cid})">`;
-      if(aw>20){const o={bold:true,ls:.4},full=c.label.toUpperCase(),shrt=(c.s||c.label).toUpperCase();let lbl="",lfs=10.5;for(const fs of [10.5,9.4,8.4]){if(tw(full,fs,o)<=aw){lbl=full;lfs=fs;break}if(tw(shrt,fs,o)<=aw){lbl=shrt;lfs=fs;break}}if(!lbl){lbl=fit(shrt,aw,8.4,o);lfs=8.4}if(lbl)g+=`<text x="${tx}" y="${us+15}" font-size="${lfs}" font-weight="600" letter-spacing=".4" fill="${c.hex}">${esc(lbl)}</text>`}
+      const a=Math.max(r.f,rs),b=Math.min(r.t,re);if(!(b>a))return;const c=CATS[r.cat]||FALLBACK_CAT,st=STATES[r.ws]||STATES.awaiting,x1=X(a),x2=X(b),w=Math.max(1.5,x2-x1),cid="c"+String(r.id).replace(/[^a-zA-Z0-9]/g,"")+"_"+i,pad=5,aw=w-pad*2,tx=x1+pad;
+      g+=`<g class="seg${selectionActive()&&!rowIncludedInTotal(r)?" dim":""}${MANUAL_SELECTED.has(String(r.id))?" manual":""}" data-id="${esc(r.id)}"><title>${esc(fmt(r.f))} – ${esc(fmt(r.t))} (${km(r.t-r.f)} km)\n${esc(st.label)}\n${esc(c.label)}${r.v!=="—"?"\n"+esc(r.v):""}${r.sy!=="—"?" · Sy.No "+esc(r.sy):""}${r.rem?"\n"+esc(r.rem):""}</title><clipPath id="${cid}"><rect x="${x1}" y="${us}" width="${w}" height="${rsY-us}"/></clipPath><rect class="segbox" x="${x1}" y="${us}" width="${w}" height="${rsY-us}" fill="${r.cat==="__unknown"?"url(#hatch)":st.hatch?"url(#hatchRed)":st.bg}" stroke="#13233d" stroke-width="${r.f>=rs?1:0}" stroke-opacity=".55"/><line x1="${x1}" y1="${us}" x2="${x1}" y2="${rsY}" stroke="#13233d" stroke-width="1.1"/><line x1="${x2}" y1="${us}" x2="${x2}" y2="${rsY}" stroke="#13233d" stroke-width="1.1"/><g clip-path="url(#${cid})">`;
+      if(aw>20){const o={bold:true,ls:.4},full=st.label.toUpperCase(),shrt=st.s.toUpperCase();let lbl="",lfs=10.5;for(const fs of [10.5,9.4,8.4]){if(tw(full,fs,o)<=aw){lbl=full;lfs=fs;break}if(tw(shrt,fs,o)<=aw){lbl=shrt;lfs=fs;break}}if(!lbl){lbl=fit(shrt,aw,8.4,o);lfs=8.4}if(lbl)g+=`<text x="${tx}" y="${us+15}" font-size="${lfs}" font-weight="600" letter-spacing=".4" fill="${st.hex}">${esc(lbl)}</text>`}
       {const o={mono:true},ch=pick([fmt(r.f)+" – "+fmt(r.t)+" · "+km(r.t-r.f)+" km",fmt(r.f)+" – "+fmt(r.t),km(r.t-r.f)+" km"],aw,9,o);if(ch&&tw(ch,9,o)<=aw)g+=`<text class="num" x="${tx}" y="${us+30}" font-size="9" fill="#6d7688">${esc(ch)}</text>`}
       let yy=pcl+15;if(r.v!=="—"){const o={bold:true},vv=pick([r.v+(r.sy!=="—"?" · Sy.No "+r.sy:""),r.v],aw,9.5,o);if(vv&&tw(vv,9.5,o)<=aw){g+=`<text x="${tx}" y="${yy}" font-size="9.5" font-weight="600" fill="#13233d">${esc(vv)}</text>`;yy+=13}}
       if(r.rem&&aw>84)wrapTo(r.rem,aw,9.5,yy>pcl+15?1:2).forEach(ln=>{g+=`<text x="${tx}" y="${yy}" font-size="9.5" fill="#4a5670">${esc(ln)}</text>`;yy+=13});g+=`</g></g>`;
@@ -340,16 +373,16 @@ function checks(){
 }
 
 function drawTable(){
-  $("#tbl tbody").innerHTML=DATA.map((r,i)=>{const c=CATS[r.cat]||FALLBACK_CAT;return `<tr data-id="${esc(r.id)}" class="${MANUAL_SELECTED.has(String(r.id))?"manual-row":""}" style="${selectionActive()&&!rowIncludedInTotal(r)?"opacity:.35":""}"><td class="rownum">${i+1}</td><td class="dot" style="background:${c.hex}"></td><td class="ch">${fmt(r.f)}</td><td class="ch">${fmt(r.t)}</td><td class="len">${km(r.t-r.f)}</td><td>${esc(r.v)}</td><td>${esc(r.sy)}</td><td>${esc(r.comp)}</td><td>${esc(r.title)}</td><td>${esc(val(r.rem))}</td><td>${esc(r.poss)}</td><td class="cat" style="color:${c.hex}">${esc(c.label)}</td></tr>`}).join("");
+  $("#tbl tbody").innerHTML=DATA.map((r,i)=>{const c=CATS[r.cat]||FALLBACK_CAT,st=STATES[r.ws]||STATES.awaiting;return `<tr data-id="${esc(r.id)}" class="${MANUAL_SELECTED.has(String(r.id))?"manual-row":""}" style="${selectionActive()&&!rowIncludedInTotal(r)?"opacity:.35":""}"><td class="rownum">${i+1}</td><td class="dot" style="background:${solidBg(r.ws)}"></td><td class="ch">${fmt(r.f)}</td><td class="ch">${fmt(r.t)}</td><td class="len">${km(r.t-r.f)}</td><td>${esc(r.v)}</td><td>${esc(r.sy)}</td><td>${esc(r.comp)}</td><td>${esc(r.title)}</td><td>${esc(val(r.rem))}</td><td>${esc(r.poss)}</td><td class="cat"><div class="ws" style="color:${st.hex}"><span class="wsdot" style="background:${swatchBg(r.ws)};border-color:${st.hex}"></span>${esc(st.label)}</div><div class="sc">${esc(c.label)}</div></td></tr>`}).join("");
 }
 function openReachPopover(e,id){
   const r=DATA.find(x=>String(x.id)===String(id)); if(!r)return;
   const c=CATS[r.cat]||FALLBACK_CAT, pop=$("#reachPopover");
   const isManual=MANUAL_SELECTED.has(String(r.id));
-  const coveredByStatus=SELECTED.has(r.cat);
+  const coveredByStatus=SELECTED.has(r.ws);
   pop.innerHTML=`
     <div class="rp-title">${esc(fmt(r.f))} – ${esc(fmt(r.t))} · ${km(r.t-r.f)} km</div>
-    <div class="rp-status">${esc(c.label)}${coveredByStatus?'<br><small>This reach is already included through the selected status.</small>':''}</div>
+    <div class="rp-status"><b style="color:${(STATES[r.ws]||STATES.awaiting).hex}">${esc((STATES[r.ws]||STATES.awaiting).label)}</b><br>${esc(c.label)}${coveredByStatus?'<br><small>This reach is already included through the selected status.</small>':''}</div>
     <div class="rp-actions">
       <button class="${isManual?'remove':'add'}" data-rp-toggle="${esc(r.id)}">${isManual?'Remove from Total':'Add to Total'}</button>
       <button class="ghost" data-rp-locate="${esc(r.id)}">Locate in Register</button>
@@ -387,7 +420,7 @@ $("#chips").addEventListener("change",e=>{
   summary();drawChart();drawTable();
 });
 $("#bSelectAll").addEventListener("click",()=>{
-  const mappedCats=new Set(DATA.map(r=>r.cat).filter(k=>CATS[k]));
+  const mappedCats=new Set(DATA.map(r=>r.ws).filter(k=>STATES[k]));
   mappedCats.forEach(k=>SELECTED.add(k));
   summary();drawChart();drawTable();
 });
@@ -395,8 +428,8 @@ $("#bClearSelection").addEventListener("click",()=>{SELECTED.clear();MANUAL_SELE
 
 $("#bCsv").addEventListener("click",()=>{
   const q=s=>`"${String(s??"").replace(/"/g,'""')}"`;
-  const head=["From","To","Length (km)","Village","Survey Nos","Compensation / Payment","Title Status","Remarks","Possession","Status Class"];
-  const rows=DATA.map(r=>[fmt(r.f),fmt(r.t),km(r.t-r.f),r.v,r.sy,r.comp,r.title,r.rem,r.poss,(CATS[r.cat]||FALLBACK_CAT).label].map(q).join(","));
+  const head=["From","To","Length (km)","Village","Survey Nos","Compensation / Payment","Title Status","Remarks","Possession","Work Status","Status Class"];
+  const rows=DATA.map(r=>[fmt(r.f),fmt(r.t),km(r.t-r.f),r.v,r.sy,r.comp,r.title,r.rem,r.poss,(STATES[r.ws]||STATES.awaiting).label,(CATS[r.cat]||FALLBACK_CAT).label].map(q).join(","));
   dl("NH163G_Warangal_Khammam_PkgIII_land_status.csv","text/csv;charset=utf-8",[head.map(q).join(","),...rows].join("\r\n"));
 });
 
